@@ -28,7 +28,8 @@ h1,h2,h3{font-family:'Sora',sans-serif;}
 /* Arabic mode: flip direction, swap body font, hide/show language spans */
 body.lang-ar{direction:rtl;}
 body.lang-ar .ar{font-family:'Cairo',sans-serif;}
-body.lang-en .ar-only, body.lang-ar .en-only{display:none !important;}
+body.lang-en .ar{display:none !important;}
+body.lang-ar .en{display:none !important;}
 
 /* ---------- top bar ---------- */
 .topbar{
@@ -147,8 +148,8 @@ table.compare td:last-child{color:var(--teal); font-weight:600;}
        ============================================================ -->
   <script>
     const CLINIC = {
-      nameEn: "[Clinic Name]",
-      nameAr: "[اسم العيادة]",
+      nameEn: "Family Veterinary Clinic",
+      nameAr: "عيادة فاملي البيطرية",
       whatsapp: "971500000000"   // digits only, country code first
     };
   </script>
@@ -186,28 +187,77 @@ table.compare td:last-child{color:var(--teal); font-weight:600;}
     </div>
   </section>
 
-  <!-- SLIDE 3 — PRICING / ROI -->
+  <!-- SLIDE 3 — TRY IT FIRST: TRIAL + BULK TAG PRICING -->
   <section class="slide">
     <div class="slide-inner">
-      <p class="eyebrow en">Your Cost</p>
-      <p class="eyebrow ar">التكلفة</p>
-      <h2 class="en">A bargain next to a consultation fee</h2>
-      <h2 class="ar">سعر بسيط جدًا مقارنة برسوم الكشف</h2>
+      <p class="eyebrow en">Start Small</p>
+      <p class="eyebrow ar">ابدأوا بخطوة صغيرة</p>
+      <h2 class="en">Try 10 tags before you commit</h2>
+      <h2 class="ar">جرّبوا 10 بطاقات قبل الالتزام</h2>
 
-      <div class="card" style="text-align:center; padding:22px 16px;">
+      <div class="card" style="text-align:center; padding:20px 16px;">
+        <div class="big-num" style="font-size:30px;">10 <span style="font-size:16px; color:var(--muted);">×</span> AED 5</div>
+        <p class="en">Introductory trial batch — see it work with real clients first</p>
+        <p class="ar">دفعة تجريبية أولى — لتروا كيف تعمل مع عملائكم الحقيقيين أولاً</p>
+      </div>
+
+      <div class="card" style="text-align:center; padding:20px 16px;">
         <div class="big-num">AED 8</div>
         <p class="en">per tag — orders of 20+</p>
         <p class="ar">للبطاقة — عند طلب 20 بطاقة فأكثر</p>
-        <div style="height:10px;"></div>
+        <div style="height:8px;"></div>
         <div class="big-num">AED 7</div>
         <p class="en">per tag — orders of 50+</p>
         <p class="ar">للبطاقة — عند طلب 50 بطاقة فأكثر</p>
       </div>
 
       <div class="card">
-        <p class="en"><span class="strike">Your consultation fee: AED 150–200</span><br>A tag that keeps clients coming back costs less than a coffee. Every scan reminds the owner exactly who to call.</p>
-        <p class="ar"><span class="strike">رسوم الكشف لديكم: 150–200 درهم</span><br>بطاقة تُبقي عملاءكم يعودون إليكم، بتكلفة أقل من فنجان قهوة. كل مسح يذكّر المالك بمن يتصل بالضبط.</p>
+        <p class="en"><span class="strike">Your consultation fee: AED 150–200</span><br>A tag that keeps clients coming back costs less than a coffee.</p>
+        <p class="ar"><span class="strike">رسوم الكشف لديكم: 150–200 درهم</span><br>بطاقة تُبقي عملاءكم يعودون إليكم، بتكلفة أقل من فنجان قهوة.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — THE PARTNERSHIP: SUBSCRIPTION + EXCLUSIVITY -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">The Partnership</p>
+      <p class="eyebrow ar">الشراكة</p>
+      <h2 class="en">One coffee a day covers it</h2>
+      <h2 class="ar">فنجان قهوة واحد يوميًا يكفي</h2>
+
+      <div class="card" style="text-align:center; padding:20px 16px;">
+        <p class="pill en" style="margin-bottom:10px;">7-day free trial</p>
+        <p class="pill ar" style="margin-bottom:10px;">تجربة مجانية 7 أيام</p>
+        <div class="big-num">AED 249<span style="font-size:14px; color:var(--muted);">/mo</span></div>
+        <p class="en" style="margin:4px 0;">or AED 2,499 / year</p>
+        <p class="ar" style="margin:4px 0;">أو 2,499 درهم سنويًا</p>
+        <p class="en" style="font-size:12px; color:var(--muted); margin-top:6px;">≈ AED 8/day — about one coffee</p>
+        <p class="ar" style="font-size:12px; color:var(--muted); margin-top:6px;">≈ 8 دراهم يوميًا — بسعر فنجان قهوة تقريبًا</p>
+      </div>
+
+      <div class="card" style="border-color:rgba(255,184,77,0.4);">
+        <h3><span style="font-size:18px;">👑</span><span class="en gold">You'll be the only one</span><span class="ar gold">ستكونون الوحيدين</span></h3>
+        <p class="en">The only clinic in your area authorized to offer and promote these tags. No one else nearby can offer your clients this — that exclusivity is exactly why the price is worth it.</p>
+        <p class="ar">العيادة الوحيدة في منطقتكم المخوّلة بتقديم هذه البطاقات والترويج لها. لا أحد غيركم في المنطقة يمكنه تقديم هذا لعملائه — وهذا الحصري تحديدًا ما يجعل السعر يستحق.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — PARENT TAG OPTIONS (4 TIERS) -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">For Pet Parents</p>
+      <p class="eyebrow ar">لأصحاب الحيوانات</p>
+      <h2 class="en">Four tiers, every budget covered</h2>
+      <h2 class="ar">أربع فئات تناسب كل ميزانية</h2>
+      <p class="lead en">The more a parent invests, the more their tag can do.</p>
+      <p class="lead ar">كلما زاد استثمار المالك، زادت إمكانيات بطاقته.</p>
+
+      <div class="card"><h3>🥈 Standard</h3><p class="en">[Prasant: add tier features]</p><p class="ar">[Prasant: أضف مزايا هذه الفئة]</p></div>
+      <div class="card"><h3>🥇 Business</h3><p class="en">[Prasant: add tier features]</p><p class="ar">[Prasant: أضف مزايا هذه الفئة]</p></div>
+      <div class="card"><h3>💎 VIP</h3><p class="en">[Prasant: add tier features]</p><p class="ar">[Prasant: أضف مزايا هذه الفئة]</p></div>
+      <div class="card" style="border-color:rgba(255,184,77,0.4);"><h3>👑 VVIP</h3><p class="en">[Prasant: add tier features]</p><p class="ar">[Prasant: أضف مزايا هذه الفئة]</p></div>
     </div>
   </section>
 
@@ -322,6 +372,44 @@ table.compare td:last-child{color:var(--teal); font-weight:600;}
       <p class="lead en">If your clinic doesn't have a website yet, add this page's link as your "Website" on your Google Business Profile. Anyone searching for you on Maps lands on everything they need — instantly, for free.</p>
       <p class="lead ar">إذا لم يكن لعيادتكم موقع إلكتروني بعد، أضيفوا رابط هذه الصفحة كـ"الموقع الإلكتروني" في ملفكم على خرائط جوجل. سيجد كل من يبحث عنكم كل ما يحتاجه فورًا ومجانًا.</p>
       <div class="card"><h3>📍 <span class="en">Google Maps → Edit Profile → Website</span><span class="ar">خرائط جوجل ← تعديل الملف ← الموقع الإلكتروني</span></h3></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 — TERMS & CONFIDENTIALITY -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Peace of Mind</p>
+      <p class="eyebrow ar">راحة بالكم</p>
+      <h2 class="en">Fair terms, your privacy protected</h2>
+      <h2 class="ar">شروط عادلة، وخصوصيتكم محفوظة</h2>
+
+      <div class="card">
+        <h3>📋 <span class="en">If you ever want to stop</span><span class="ar">إن أردتم التوقف يومًا</span></h3>
+        <p class="en">Just one month's notice. After that, all issued tags lose your clinic's details and stop working — nothing keeps running under your name without your say.</p>
+        <p class="ar">إشعار بشهر واحد فقط كافٍ. بعدها، تفقد جميع البطاقات الصادرة بيانات عيادتكم وتتوقف عن العمل — لا شيء يستمر باسمكم دون موافقتكم.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 <span class="en">Your business, your secret</span><span class="ar">أعمالكم، سرّكم</span></h3>
+        <p class="en">Terms, pricing, and everything about our partnership stays strictly between us. Nothing is shared with anyone.</p>
+        <p class="ar">الشروط والأسعار وكل تفاصيل شراكتنا تبقى بيننا فقط. لا يتم مشاركة أي شيء مع أي جهة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 — LIVE DEMO -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">See It In Action</p>
+      <p class="eyebrow ar">شاهدوها تعمل فعليًا</p>
+      <h2 class="en">A real, working example</h2>
+      <h2 class="ar">نموذج حقيقي يعمل فعليًا</h2>
+      <p class="lead en">This is a live preview built by COCO Pet Care — a sense of what your clinic's own page could feel like, tap around and explore it.</p>
+      <p class="lead ar">هذا نموذج حي من إعداد COCO Pet Care — لمحة عمّا يمكن أن تبدو عليه صفحة عيادتكم الخاصة، تصفّحوها بحرية.</p>
+      <a href="https://udesign999-bot.github.io/-AlAin-Vet-1-/" target="_blank" class="card" style="display:block; text-decoration:none; text-align:center; padding:26px 16px;">
+        <div style="font-size:34px; margin-bottom:8px;">🐾</div>
+        <h3 style="justify-content:center;"><span class="en">Open the live demo</span><span class="ar">افتحوا النموذج الحي</span></h3>
+        <p class="en" style="margin-top:4px;">udesign999-bot.github.io</p>
+      </a>
     </div>
   </section>
 
