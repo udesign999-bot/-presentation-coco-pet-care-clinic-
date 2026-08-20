@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COCO Pet Care × U-Design — Clinic Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   PRASANT — this is the whole design system. Colors match your
+   existing teal/green vet-clinic page so everything feels like
+   one product family.
+   ================================================================ */
+:root{
+  --bg1:#071A1C; --bg2:#0D2B2E;
+  --glass:rgba(255,255,255,0.055); --glass-b:rgba(255,255,255,0.13);
+  --teal:#2DD4BF; --green:#4ADE80; --gold:#FFB84D;
+  --text:#EAFBF7; --muted:#8FB8B5;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Inter',sans-serif; color:var(--text); overflow:hidden;
+  background:radial-gradient(circle at 30% 0%, var(--bg2), var(--bg1) 65%);
+  height:100vh; width:100vw;
+}
+h1,h2,h3{font-family:'Sora',sans-serif;}
+/* Arabic mode: flip direction, swap body font, hide/show language spans */
+body.lang-ar{direction:rtl;}
+body.lang-ar .ar{font-family:'Cairo',sans-serif;}
+body.lang-en .ar-only, body.lang-ar .en-only{display:none !important;}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 18px; background:linear-gradient(180deg, rgba(7,26,28,0.9), transparent);
+}
+.brand{font-family:'Sora',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.5px;}
+.brand span{color:var(--teal);}
+#langToggle{
+  background:var(--glass); border:1px solid var(--glass-b); backdrop-filter:blur(10px);
+  color:var(--text); font-family:'Sora',sans-serif; font-weight:700; font-size:12.5px;
+  padding:8px 14px; border-radius:99px; cursor:pointer;
+}
+
+/* ---------- slides ---------- */
+.deck{position:relative; height:100vh; width:100vw;}
+.slide{
+  position:absolute; inset:0; padding:80px 22px 90px; overflow-y:auto;
+  opacity:0; pointer-events:none; transform:translateY(14px);
+  transition:opacity 0.35s ease, transform 0.35s ease;
+}
+.slide.active{opacity:1; pointer-events:auto; transform:translateY(0);}
+.slide-inner{max-width:460px; margin:0 auto;}
+.eyebrow{
+  color:var(--teal); font-family:'Sora',sans-serif; font-weight:700; font-size:12px;
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px;
+}
+.slide h2{font-size:25px; font-weight:800; line-height:1.25; margin-bottom:14px;}
+.slide p.lead{color:var(--muted); font-size:14.5px; line-height:1.65; margin-bottom:18px;}
+
+.card{
+  background:var(--glass); border:1px solid var(--glass-b); backdrop-filter:blur(16px);
+  border-radius:16px; padding:16px; margin-bottom:12px;
+}
+.card h3{font-size:15px; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px;}
+.card p{color:var(--muted); font-size:13px; line-height:1.55;}
+
+.pill{
+  display:inline-block; background:rgba(45,212,191,0.12); border:1px solid rgba(45,212,191,0.35);
+  color:var(--teal); font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:99px; margin:0 4px 6px 0;
+}
+.gold{color:var(--gold);}
+.big-num{font-family:'Sora',sans-serif; font-weight:800; font-size:38px; color:var(--gold);}
+.strike{color:var(--muted); text-decoration:line-through; font-size:14px;}
+
+.cta{
+  display:block; text-align:center; background:linear-gradient(135deg, var(--teal), var(--green));
+  color:#04211F; text-decoration:none; font-family:'Sora',sans-serif; font-weight:800;
+  padding:15px; border-radius:14px; font-size:15px; margin-top:16px;
+  box-shadow:0 8px 24px rgba(45,212,191,0.3);
+}
+
+table.compare{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px;}
+table.compare th{
+  font-family:'Sora',sans-serif; font-size:11.5px; text-align:left; padding:8px 6px;
+  color:var(--teal); border-bottom:1px solid var(--glass-b);
+}
+body.lang-ar table.compare th{text-align:right;}
+table.compare td{padding:9px 6px; border-bottom:1px solid rgba(255,255,255,0.06); color:var(--muted); vertical-align:top;}
+table.compare td:last-child{color:var(--teal); font-weight:600;}
+
+.gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0;}
+.gallery div{
+  aspect-ratio:1; background:var(--glass); border:1px dashed var(--glass-b); border-radius:10px;
+  display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--muted);
+}
+
+.steps{counter-reset:step; margin:14px 0;}
+.step{display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;}
+.step .n{
+  counter-increment:step; content:counter(step);
+  min-width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg, var(--teal), var(--green));
+  color:#04211F; font-family:'Sora',sans-serif; font-weight:800; font-size:13px;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.step .n::before{content: counter(step);}
+.step div.txt{font-size:13.5px; color:var(--muted); line-height:1.5; padding-top:3px;}
+.step b{color:var(--text);}
+
+.sla-badge{
+  display:inline-flex; align-items:center; gap:8px; background:rgba(255,184,77,0.12);
+  border:1px solid rgba(255,184,77,0.35); border-radius:12px; padding:10px 14px; margin-top:6px;
+}
+.sla-badge b{color:var(--gold); font-family:'Sora',sans-serif;}
+
+/* ---------- bottom nav ---------- */
+.navbar{
+  position:fixed; bottom:0; left:0; right:0; z-index:50; padding:14px 18px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:linear-gradient(0deg, rgba(7,26,28,0.95), transparent);
+}
+.navbtn{
+  background:var(--glass); border:1px solid var(--glass-b); backdrop-filter:blur(10px);
+  color:var(--text); width:42px; height:42px; border-radius:50%; font-size:16px; cursor:pointer;
+}
+.dots{display:flex; gap:6px;}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--glass-b); transition:all 0.25s;}
+.dot.active{background:var(--teal); width:18px; border-radius:4px;}
+
+@media (prefers-reduced-motion: reduce){ .slide{transition:none;} }
+</style>
+</head>
+<body class="lang-en">
+
+<div class="topbar">
+  <div class="brand">COCO <span>Pet Care</span> × U-Design</div>
+  <button id="langToggle" onclick="toggleLang()">العربية</button>
+</div>
+
+<div class="deck">
+
+  <!-- ============================================================
+       PRASANT — EDIT THIS ONE BLOCK FOR EVERY NEW CLINIC.
+       Everything below just displays these values automatically.
+       ============================================================ -->
+  <script>
+    const CLINIC = {
+      nameEn: "[Clinic Name]",
+      nameAr: "[اسم العيادة]",
+      whatsapp: "971500000000"   // digits only, country code first
+    };
+  </script>
+
+  <!-- SLIDE 1 — COVER -->
+  <section class="slide active">
+    <div class="slide-inner" style="padding-top:14vh; text-align:center;">
+      <div style="font-size:44px; margin-bottom:14px;">🐾</div>
+      <p class="eyebrow en">A Partnership Proposal For</p>
+      <p class="eyebrow ar">عرض شراكة مقدّم إلى</p>
+      <h2 id="clinicNameSlot" style="font-size:26px;">[Clinic Name]</h2>
+      <p class="lead en" style="margin-top:14px;">Smart QR pet tags — a tiny addition to your clinic that keeps every client connected to you.</p>
+      <p class="lead ar">بطاقات تعريف ذكية للحيوانات الأليفة برمز QR — إضافة بسيطة لعيادتكم تُبقي كل عميل على تواصل دائم معكم.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — TWO TAG TYPES -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">The Model</p>
+      <p class="eyebrow ar">آلية العمل</p>
+      <h2 class="en">Two ways tags reach pet parents</h2>
+      <h2 class="ar">طريقتان لوصول البطاقات لأصحاب الحيوانات</h2>
+
+      <div class="card">
+        <h3>🏥 <span class="en">Clinic-Gifted Tags</span><span class="ar">بطاقات هدية من العيادة</span></h3>
+        <p class="en">You buy tags in bulk and give them to clients — free, or as part of a visit. Every tag carries your clinic's name and contact.</p>
+        <p class="ar">تشترون البطاقات بالجملة وتقدمونها للعملاء — مجانًا أو ضمن الزيارة. تحمل كل بطاقة اسم عيادتكم وبيانات التواصل.</p>
+      </div>
+      <div class="card">
+        <h3>🛍️ <span class="en">Parent-Purchased Tags</span><span class="ar">بطاقات يشتريها الأهل</span></h3>
+        <p class="en">Pet parents can also buy premium tags directly for their own pets — separate from your clinic supply, no cost to you.</p>
+        <p class="ar">يمكن لأصحاب الحيوانات أيضًا شراء بطاقات مميزة مباشرة لحيواناتهم — بشكل منفصل عن مخزون عيادتكم، دون أي تكلفة عليكم.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — PRICING / ROI -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Your Cost</p>
+      <p class="eyebrow ar">التكلفة</p>
+      <h2 class="en">A bargain next to a consultation fee</h2>
+      <h2 class="ar">سعر بسيط جدًا مقارنة برسوم الكشف</h2>
+
+      <div class="card" style="text-align:center; padding:22px 16px;">
+        <div class="big-num">AED 8</div>
+        <p class="en">per tag — orders of 20+</p>
+        <p class="ar">للبطاقة — عند طلب 20 بطاقة فأكثر</p>
+        <div style="height:10px;"></div>
+        <div class="big-num">AED 7</div>
+        <p class="en">per tag — orders of 50+</p>
+        <p class="ar">للبطاقة — عند طلب 50 بطاقة فأكثر</p>
+      </div>
+
+      <div class="card">
+        <p class="en"><span class="strike">Your consultation fee: AED 150–200</span><br>A tag that keeps clients coming back costs less than a coffee. Every scan reminds the owner exactly who to call.</p>
+        <p class="ar"><span class="strike">رسوم الكشف لديكم: 150–200 درهم</span><br>بطاقة تُبقي عملاءكم يعودون إليكم، بتكلفة أقل من فنجان قهوة. كل مسح يذكّر المالك بمن يتصل بالضبط.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — HOW UPDATES WORK -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Staying Current</p>
+      <p class="eyebrow ar">التحديث المستمر</p>
+      <h2 class="en">Every tag, always up to date</h2>
+      <h2 class="ar">كل بطاقة، محدّثة دائمًا</h2>
+
+      <div class="steps">
+        <div class="step"><div class="n"></div><div class="txt en"><b>Owner requests a change</b> — new phone number, medical note, anything.</div><div class="txt ar"><b>يطلب المالك تعديلاً</b> — رقم هاتف جديد، ملاحظة طبية، أو أي تفاصيل أخرى.</div></div>
+        <div class="step"><div class="n"></div><div class="txt en">It's sent straight to our team with the tag's unique ID attached.</div><div class="txt ar">يُرسل الطلب مباشرة إلى فريقنا مع رقم البطاقة الفريد.</div></div>
+        <div class="step"><div class="n"></div><div class="txt en">We update it and it goes live — <b>no app, no login needed by anyone.</b></div><div class="txt ar">نقوم بالتحديث وينشر مباشرة — <b>دون تطبيق أو تسجيل دخول من أي طرف.</b></div></div>
+      </div>
+
+      <div class="sla-badge">
+        <span style="font-size:20px;">⏱️</span>
+        <span class="en"><b>24-hour</b> maximum turnaround, guaranteed.</span>
+        <span class="ar"><b>24 ساعة</b> كحد أقصى، مضمونة.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — REVIEWS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Free Growth</p>
+      <p class="eyebrow ar">نمو مجاني</p>
+      <h2 class="en">Turn every scan into a review</h2>
+      <h2 class="ar">حوّلوا كل مسح إلى تقييم</h2>
+      <p class="lead en">Tell clients: "scan the tag, leave us a review." Every tag becomes a small, constant invitation — building your Google rating and social presence without spending a dirham on ads.</p>
+      <p class="lead ar">اطلبوا من العملاء: "امسحوا البطاقة واتركوا لنا تقييمًا." تتحول كل بطاقة إلى دعوة صغيرة ومستمرة — ترفع تقييمكم على Google وحضوركم على السوشيال ميديا دون إنفاق درهم واحد على الإعلانات.</p>
+      <div class="card"><h3>⭐⭐⭐⭐⭐ <span class="en">One tap to Google Reviews</span><span class="ar">تقييم Google بلمسة واحدة</span></h3></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 — MINI-SITE VS FULL WEBSITE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Why It Works Better</p>
+      <p class="eyebrow ar">لماذا هذا أفضل</p>
+      <h2 class="en">Lighter than a website. Faster than a search.</h2>
+      <h2 class="ar">أخف من موقع إلكتروني، وأسرع من أي بحث</h2>
+      <div class="card">
+        <h3 class="en">📇 Contact info</h3><h3 class="ar">📇 بيانات التواصل</h3>
+        <p class="en"><span class="strike">Full site: search through pages</span><br><b style="color:var(--teal)">This tag: one tap, always visible</b></p>
+        <p class="ar"><span class="strike">الموقع الكامل: بحث بين الصفحات</span><br><b style="color:var(--teal)">هذه البطاقة: بلمسة واحدة، ظاهرة دائمًا</b></p>
+      </div>
+      <div class="card">
+        <h3 class="en">⚡ Load speed</h3><h3 class="ar">⚡ سرعة التحميل</h3>
+        <p class="en"><span class="strike">Full site: heavier, slower</span><br><b style="color:var(--teal)">This tag: instant, built light</b></p>
+        <p class="ar"><span class="strike">الموقع الكامل: أثقل وأبطأ</span><br><b style="color:var(--teal)">هذه البطاقة: فورية وخفيفة</b></p>
+      </div>
+      <div class="card">
+        <h3 class="en">📍 Directions</h3><h3 class="ar">📍 الاتجاهات</h3>
+        <p class="en"><span class="strike">Full site: hunt for a map link</span><br><b style="color:var(--teal)">This tag: one-tap location button</b></p>
+        <p class="ar"><span class="strike">الموقع الكامل: بحث عن رابط الخريطة</span><br><b style="color:var(--teal)">هذه البطاقة: زر موقع بلمسة واحدة</b></p>
+      </div>
+      <div class="card">
+        <h3 class="en">💬 WhatsApp chat</h3><h3 class="ar">💬 محادثة واتساب</h3>
+        <p class="en"><span class="strike">Full site: often missing</span><br><b style="color:var(--teal)">This tag: always one tap away</b></p>
+        <p class="ar"><span class="strike">الموقع الكامل: غالبًا غير متوفر</span><br><b style="color:var(--teal)">هذه البطاقة: بلمسة واحدة دائمًا</b></p>
+      </div>
+      <div class="card">
+        <h3 class="en">💰 Prices & staff</h3><h3 class="ar">💰 الأسعار والطاقم</h3>
+        <p class="en"><span class="strike">Full site: outdated PDF, if any</span><br><b style="color:var(--teal)">This tag: current, editable in 24h</b></p>
+        <p class="ar"><span class="strike">الموقع الكامل: ملف قديم إن وجد</span><br><b style="color:var(--teal)">هذه البطاقة: محدّثة خلال 24 ساعة</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 — MEMORIES GALLERY -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Emotional Trust</p>
+      <p class="eyebrow ar">ثقة عاطفية</p>
+      <h2 class="en">A wall of the pets you've healed</h2>
+      <h2 class="ar">جدار للحيوانات التي عالجتموها</h2>
+      <p class="lead en">A small photo gallery of recovery stories — pets you've treated, with owner permission. Worried new clients see it before they even walk in.</p>
+      <p class="lead ar">معرض صور صغير لقصص الشفاء — حيوانات عالجتموها، بموافقة أصحابها. يراها العملاء القلقون الجدد قبل أن يدخلوا العيادة حتى.</p>
+      <div class="gallery">
+        <div>📷</div><div>📷</div><div>📷</div>
+        <div>📷</div><div>📷</div><div>📷</div>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted);" class="en">Mockup — real recovery photos go here.</p>
+      <p style="font-size:11.5px; color:var(--muted);" class="ar">نموذج تجريبي — توضع هنا صور الشفاء الحقيقية.</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 — SHARED STORIES -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">Social Proof</p>
+      <p class="eyebrow ar">دليل اجتماعي</p>
+      <h2 class="en">Every shared story, kept forever</h2>
+      <h2 class="ar">كل قصة تُشارَك، تبقى للأبد</h2>
+      <p class="lead en">When an owner posts their reunion or recovery story anywhere online and tags you, we archive it here — a growing trust wall for the next nervous pet parent who finds you.</p>
+      <p class="lead ar">عندما يشارك أحد الملاك قصة لمّ الشمل أو الشفاء عبر الإنترنت ويشير إليكم، نحفظها هنا — جدار ثقة متنامٍ لكل مالك قلق يجدكم لاحقًا.</p>
+      <div class="card"><h3>💬 <span class="en">"Found my cat in 20 minutes thanks to the tag"</span><span class="ar">"وجدت قطتي خلال 20 دقيقة بفضل البطاقة"</span></h3><p class="en">— example of a story that builds trust</p><p class="ar">— مثال لقصة تبني الثقة</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 — GOOGLE MAPS AS WEBSITE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">No Website? No Problem</p>
+      <p class="eyebrow ar">لا يوجد موقع؟ لا مشكلة</p>
+      <h2 class="en">Let this be your website</h2>
+      <h2 class="ar">اجعلوا هذه صفحتكم الرسمية</h2>
+      <p class="lead en">If your clinic doesn't have a website yet, add this page's link as your "Website" on your Google Business Profile. Anyone searching for you on Maps lands on everything they need — instantly, for free.</p>
+      <p class="lead ar">إذا لم يكن لعيادتكم موقع إلكتروني بعد، أضيفوا رابط هذه الصفحة كـ"الموقع الإلكتروني" في ملفكم على خرائط جوجل. سيجد كل من يبحث عنكم كل ما يحتاجه فورًا ومجانًا.</p>
+      <div class="card"><h3>📍 <span class="en">Google Maps → Edit Profile → Website</span><span class="ar">خرائط جوجل ← تعديل الملف ← الموقع الإلكتروني</span></h3></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 — BONUS + CLOSING -->
+  <section class="slide">
+    <div class="slide-inner">
+      <p class="eyebrow en">A Few More Reasons</p>
+      <p class="eyebrow ar">أسباب إضافية</p>
+      <h2 class="en">And a bit more, at no extra cost</h2>
+      <h2 class="ar">والمزيد، دون أي تكلفة إضافية</h2>
+      <p class="pill en">No app to download</p><p class="pill ar">بدون تطبيق</p>
+      <p class="pill en">One-time cost, no subscription</p><p class="pill ar">تكلفة لمرة واحدة، بدون اشتراك</p>
+      <p class="pill en">Free word-of-mouth advertising</p><p class="pill ar">إعلان مجاني بالكلمة</p>
+      <p class="pill en">EN/AR for your real clients too</p><p class="pill ar">عربي/إنجليزي لعملائكم الحقيقيين أيضًا</p>
+      <p class="pill en">A modern image vs. plain engraved tags</p><p class="pill ar">صورة عصرية مقابل البطاقات المحفورة التقليدية</p>
+
+      <a class="cta en" id="ctaBtn1" href="#">💬 Let's set up your first batch</a>
+      <a class="cta ar" id="ctaBtn2" href="#">💬 لنبدأ بأول دفعة لكم</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="navbar">
+  <button class="navbtn" onclick="go(-1)">‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="navbtn" onclick="go(1)">›</button>
+</div>
+
+<script>
+  // fill in clinic name + WhatsApp CTA links from the CONFIG block above
+  document.querySelectorAll('#clinicNameSlot').forEach(el=>{
+    el.textContent = document.body.classList.contains('lang-ar') ? CLINIC.nameAr : CLINIC.nameEn;
+  });
+  const waMsg = encodeURIComponent("Hi, I'd like to move forward with COCO Pet Care QR tags for " + CLINIC.nameEn);
+  document.getElementById('ctaBtn1').href = "https://wa.me/" + CLINIC.whatsapp + "?text=" + waMsg;
+  document.getElementById('ctaBtn2').href = "https://wa.me/" + CLINIC.whatsapp + "?text=" + waMsg;
+
+  function toggleLang(){
+    const isAr = document.body.classList.contains('lang-ar');
+    document.body.classList.toggle('lang-ar', !isAr);
+    document.body.classList.toggle('lang-en', isAr);
+    document.getElementById('langToggle').textContent = isAr ? 'العربية' : 'English';
+    document.getElementById('clinicNameSlot').textContent = !isAr ? CLINIC.nameAr : CLINIC.nameEn;
+  }
+
+  // slide navigation
+  const slides = document.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('dots');
+  slides.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.onclick = ()=> showSlide(i);
+    dotsWrap.appendChild(d);
+  });
+  let current = 0;
+  function showSlide(i){
+    current = Math.max(0, Math.min(slides.length-1, i));
+    slides.forEach((s,idx)=> s.classList.toggle('active', idx===current));
+    dotsWrap.querySelectorAll('.dot').forEach((d,idx)=> d.classList.toggle('active', idx===current));
+  }
+  function go(dir){ showSlide(current+dir); }
+
+  // basic swipe support
+  let touchX=0;
+  document.addEventListener('touchstart', e=> touchX = e.touches[0].clientX);
+  document.addEventListener('touchend', e=>{
+    const delta = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(delta) > 50) go(delta < 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>
